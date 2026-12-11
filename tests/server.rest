@@ -17,6 +17,12 @@ GET http://localhost:3000/todos?state=done
 ### Get Todo by ID
 GET http://localhost:3000/todos/0a3d375a-85c5-4cb1-aec6-d2a93304cd63
 
+### Test invalid state filter
+GET http://localhost:3000/todos?state=pending
+
+### Test nonexistent Todo
+GET http://localhost:3000/todos/invalid-id
+
 
 ### Test 1: Create a valid Todo
 POST http://localhost:3000/todos
@@ -47,9 +53,26 @@ Content-Type: application/json
     "state": "pending"
 }
 
+### Test invalid description
+POST http://localhost:3000/todos
+Content-Type: application/json
+
+{
+    "title": "Learn API",
+    "description": 123
+}
+
+### Test invalid dueDate
+POST http://localhost:3000/todos
+Content-Type: application/json
+
+{
+    "title": "Learn API",
+    "dueDate": "2026-02-31"
+}
 
 ### Update only the state
-PUT http://localhost:3000/todos/PASTE_ID_HERE
+PUT http://localhost:3000/todos/0a3d375a-85c5-4cb1-aec6-d2a93304cd63
 Content-Type: application/json
 
 {
@@ -57,7 +80,7 @@ Content-Type: application/json
 }
 
 ### Update title and description
-PUT http://localhost:3000/todos/PASTE_ID_HERE
+PUT http://localhost:3000/todos/0a3d375a-85c5-4cb1-aec6-d2a93304cd63
 Content-Type: application/json
 
 {
@@ -66,7 +89,7 @@ Content-Type: application/json
 }
 
 ### Test invalid state
-PUT http://localhost:3000/todos/PASTE_ID_HERE
+PUT http://localhost:3000/todos/0a3d375a-85c5-4cb1-aec6-d2a93304cd63
 Content-Type: application/json
 
 {
@@ -74,7 +97,7 @@ Content-Type: application/json
 }
 
 ### Test empty update
-PUT http://localhost:3000/todos/PASTE_ID_HERE
+PUT http://localhost:3000/todos/0a3d375a-85c5-4cb1-aec6-d2a93304cd63
 Content-Type: application/json
 
 {}
@@ -87,10 +110,17 @@ Content-Type: application/json
     "state": "done"
 }
 
+### Test invalid title update
+PUT http://localhost:3000/todos/0a3d375a-85c5-4cb1-aec6-d2a93304cd63
+Content-Type: application/json
+
+{
+    "title": ""
+}
 
 
 ### Delete an existing Todo
-DELETE http://localhost:3000/todos/PASTE_YOUR_TODO_ID_HERE
+DELETE http://localhost:3000/todos/0a3d375a-85c5-4cb1-aec6-d2a93304cd63
 
 ### Try deleting a nonexistent Todo
 DELETE http://localhost:3000/todos/invalid-id
