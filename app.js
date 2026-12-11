@@ -1,10 +1,30 @@
 const express = require ('express');
 const todoRoutes = require('./routes/todoRoutes')
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./config/swagger');
 
 const app = express();
 
 //Middleware to parse JSON request bodies
 app.use(express.json());
+// Swagger documentation
+app.use('/doc', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+/**
+ * @swagger
+ * /:
+ *   get:
+ *     summary: Welcome endpoint
+ *     description: Returns a welcome message from the Todo API.
+ *     responses:
+ *       200:
+ *         description: Welcome message returned successfully.
+ *         content:
+ *           text/html:
+ *             schema:
+ *               type: string
+ *               example: Welcome to my Todo API !
+ */
 
 //First API endpoint (WELCOME)
 app.get('/', (req, res) => {

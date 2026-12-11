@@ -114,6 +114,48 @@ test('GET /todos/:id should return 404 when Todo does not exist', async () => {
     assert.equal(response.body.error, 'Todo not found');
 });
 
+test('GET /todos should return Todos in CSV format', async () => {
+
+    await request(app)
+        .post('/todos')
+        .send({ title: 'Learn JavaScript' });
+
+    const response = await request(app)
+        .get('/todos')
+        .set('Accept', 'text/csv');
+
+    assert.equal(response.status, 200);
+    assert.match(response.headers['content-type'], /text\/csv/);
+    assert.ok(response.text.includes('title'));
+    assert.ok(response.text.includes('Learn JavaScript'));
+});
+
+test('GET /todos should return Todos in JSON format', async () => {
+
+    await request(app)
+        .post('/todos')
+        .send({ title: 'Learn Python' });
+
+    const response = await request(app)
+        .get('/todos')
+        .set('Accept', 'application/json');
+
+    assert.equal(response.status, 200);
+    assert.match(response.headers['content-type'], /application\/json/);
+    assert.equal(response.body[0].title, 'Learn Python');
+});
+
+test('GET /todos should return 406 for unsupported format', async () => {
+
+    const response = await request(app)
+        .get('/todos')
+        .set('Accept', 'application/xml');
+
+    assert.equal(response.status, 406);
+    assert.ok(response.body.error);
+});
+
+
 test('PUT /todos/:id should update a Todo', async () => {
 
     const createResponse = await request(app)
