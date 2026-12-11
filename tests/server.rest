@@ -1,0 +1,99 @@
+
+### Test the server
+GET http://localhost:3000/
+
+### Get all Todos
+GET http://localhost:3000/todos
+
+### Get Todos with state todo
+GET http://localhost:3000/todos?state=todo
+
+### Get Todos with state doing
+GET http://localhost:3000/todos?state=doing
+
+### Get Todos with state done
+GET http://localhost:3000/todos?state=done
+
+### Get Todo by ID
+GET http://localhost:3000/todos/0a3d375a-85c5-4cb1-aec6-d2a93304cd63
+
+
+### Test 1: Create a valid Todo
+POST http://localhost:3000/todos
+Content-Type: application/json
+
+{
+    "title": "Learn Node.js",
+    "description": "Learn the basics of Node.js",
+    "state": "doing"
+}
+
+
+### Test 2: Invalid title
+POST http://localhost:3000/todos
+Content-Type: application/json
+
+{
+    "title": "   "
+}
+
+
+### Test 3: Invalid state
+POST http://localhost:3000/todos
+Content-Type: application/json
+
+{
+    "title": "Learn API",
+    "state": "pending"
+}
+
+
+### Update only the state
+PUT http://localhost:3000/todos/PASTE_ID_HERE
+Content-Type: application/json
+
+{
+    "state": "doing"
+}
+
+### Update title and description
+PUT http://localhost:3000/todos/PASTE_ID_HERE
+Content-Type: application/json
+
+{
+    "title": "Learn REST API",
+    "description": "Practising PUT requests"
+}
+
+### Test invalid state
+PUT http://localhost:3000/todos/PASTE_ID_HERE
+Content-Type: application/json
+
+{
+    "state": "pending"
+}
+
+### Test empty update
+PUT http://localhost:3000/todos/PASTE_ID_HERE
+Content-Type: application/json
+
+{}
+
+### Test nonexistent Todo
+PUT http://localhost:3000/todos/invalid-id
+Content-Type: application/json
+
+{
+    "state": "done"
+}
+
+
+
+### Delete an existing Todo
+DELETE http://localhost:3000/todos/PASTE_YOUR_TODO_ID_HERE
+
+### Try deleting a nonexistent Todo
+DELETE http://localhost:3000/todos/invalid-id
+
+### Check all Todos after deletion
+GET http://localhost:3000/todos
